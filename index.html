@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Fiche de Personnage — Kain N. White</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --parchment:#e8d5a3;--parchment-dark:#c9a96e;--parchment-light:#f2e4c0;
+  --ink:#1a0f00;--ink-faded:#3d2b1a;
+  --op-red:#c0392b;--op-red-dark:#7b1a1a;
+  --op-navy:#1a2744;--op-navy-mid:#2c3e6b;
+  --op-gold:#c9870a;--op-gold-light:#f0b429;
+  --own-black:#0d0d0d;--own-gray:#2a2a2a;
+  /* Mastery colors */
+  --m-force:#b91c1c;--m-force-l:#ef4444;--m-force-g:rgba(185,28,28,0.35);
+  --m-speed:#d97706;--m-speed-l:#fbbf24;--m-speed-g:rgba(217,119,6,0.35);
+  
+  --m-res:#15803d;--m-res-l:#4ade80;--m-res-g:rgba(21,128,61,0.35);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:transparent!important;}
+body{display:flex;flex-direction:column;align-items:center;padding:20px 12px 40px;font-family:'IM Fell English',serif;}
+
+.page-title-wrap{text-align:center;margin-bottom:18px;}
+h1.page-title{font-family:'Cinzel Decorative',cursive;color:var(--op-navy);font-size:clamp(0.8rem,3.2vw,1.15rem);letter-spacing:0.28em;text-transform:uppercase;margin-bottom:3px;}
+.page-subtitle{font-family:'IM Fell English',serif;font-style:italic;font-size:0.82rem;color:var(--ink-faded);letter-spacing:0.05em;}
+.sheet-container{width:100%;max-width:780px;display:flex;flex-direction:column;}
+
+.parchment{background:radial-gradient(ellipse at 28% 18%,#f8edd4 0%,var(--parchment) 42%,#c6a563 100%);position:relative;padding:clamp(12px,3vw,22px);border:3px solid var(--op-navy);}
+.parchment::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");pointer-events:none;mix-blend-mode:multiply;z-index:0;}
+.parchment>*{position:relative;z-index:1;}
+.page1{border-radius:8px 8px 0 0;border-bottom:none;}
+.page2{border-radius:0;border-bottom:none;}
+.page3{border-radius:0 0 8px 8px;}
+.page-label{font-family:'Cinzel',serif;font-size:0.6rem;text-align:center;color:var(--parchment-light);padding:5px 0;background:var(--op-navy);border-left:3px solid var(--op-navy);border-right:3px solid var(--op-navy);letter-spacing:0.22em;text-transform:uppercase;position:relative;}
+.page-label::before,.page-label::after{content:'⚓';position:absolute;top:50%;transform:translateY(-50%);font-size:0.65rem;opacity:0.6;}
+.page-label::before{left:14px;}.page-label::after{right:14px;}
+
+/* HEADER */
+.header{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:2.5px solid var(--op-navy);}
+.header-left,.header-right{display:flex;flex-direction:column;gap:8px;}
+.header-right{align-items:flex-end;}
+.emblem-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.emblem{width:76px;height:76px;border-radius:50%;border:3px solid var(--op-navy);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--op-gold),0 0 20px rgba(26,39,68,0.5),inset 0 0 10px rgba(0,0,0,0.45);position:relative;overflow:hidden;cursor:pointer;background:radial-gradient(circle,#1a1a2e,#0d0d18);transition:box-shadow 0.2s;-webkit-tap-highlight-color:transparent;}
+.emblem:hover{box-shadow:0 0 0 2px var(--op-gold-light),0 0 28px rgba(192,57,43,0.5);}
+.emblem img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:none;}
+.emblem-ph span{font-size:1.6rem;opacity:0.55;}
+.emblem-overlay{position:absolute;inset:0;background:rgba(26,39,68,0.8);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:0.48rem;color:var(--parchment-light);opacity:0;transition:opacity 0.2s;text-align:center;padding:6px;text-transform:uppercase;letter-spacing:0.06em;}
+.emblem:hover .emblem-overlay,.emblem:active .emblem-overlay{opacity:1;}
+.emblem-race-label{font-family:'Cinzel',serif;font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--op-navy);}
+.emblem-race-input{background:transparent;border:none;border-bottom:1px solid rgba(26,39,68,0.4);font-family:'IM Fell English',serif;font-size:0.78rem;color:var(--ink);outline:none;text-align:center;width:78px;padding:2px;}
+.field-row{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;}
+.field-label{font-family:'Cinzel',serif;font-size:0.65rem;font-weight:600;color:var(--op-navy);white-space:nowrap;text-transform:uppercase;letter-spacing:0.04em;}
+input.field-value{background:transparent;border:none;border-bottom:1.5px solid rgba(26,39,68,0.35);font-family:'IM Fell English',serif;font-size:0.9rem;color:var(--ink);outline:none;min-width:70px;max-width:160px;padding:2px 3px;transition:border-color 0.2s;}
+input.field-value:focus{border-bottom-color:var(--op-red);}
+
+/* STATS */
+.stats-section{background:rgba(26,39,68,0.05);border:2px solid var(--op-navy);border-radius:6px;padding:10px 8px 12px;margin-bottom:14px;}
+.section-title{font-family:'Cinzel Decorative',cursive;font-size:0.85rem;color:var(--op-navy);text-align:center;margin-bottom:10px;letter-spacing:0.1em;}
+.stats-grid-full{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.stat-box{display:flex;flex-direction:column;align-items:center;}
+.stat-name{font-family:'Cinzel',serif;font-size:0.48rem;font-weight:700;text-transform:uppercase;color:var(--op-navy);letter-spacing:0.03em;text-align:center;line-height:1.2;}
+.stat-oval{width:44px;height:34px;border:2.5px solid var(--op-navy);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--parchment-light);position:relative;box-shadow:inset 0 2px 4px rgba(0,0,0,0.1);margin-top:3px;}
+.stat-oval::before{content:'';position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(26,39,68,0.15);}
+input.stat-input{background:transparent;border:none;font-family:'IM Fell English',serif;font-size:0.9rem;font-weight:bold;color:var(--ink);text-align:center;width:32px;outline:none;cursor:pointer;}
+input.stat-input:focus{color:var(--op-red);}
+.stat-mod-badge{width:26px;height:18px;border:1.5px solid var(--op-navy);border-radius:4px;background:var(--op-navy);display:flex;align-items:center;justify-content:center;margin-top:-5px;z-index:1;position:relative;}
+input.mod-input{background:transparent;border:none;font-family:'Cinzel',serif;font-size:0.58rem;font-weight:700;color:var(--parchment-light);text-align:center;width:24px;outline:none;}
+
+/* TRISTAT */
+.tristat-section{background:rgba(26,39,68,0.05);border:2px solid var(--op-navy);border-radius:6px;padding:10px 8px 12px;margin-bottom:14px;}
+.tristat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.tristat-box{background:rgba(255,255,255,0.2);border:2px solid var(--op-navy);border-radius:8px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;}
+.tristat-box.ame-box{border-color:var(--op-gold);background:rgba(201,135,10,0.07);}
+.tristat-name{font-family:'Cinzel Decorative',cursive;font-size:0.74rem;color:var(--op-navy);letter-spacing:0.06em;}
+.tristat-name.ame{color:var(--op-gold);}
+.tristat-oval{width:54px;height:42px;border:2.5px solid var(--op-navy);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--parchment-light);box-shadow:inset 0 2px 4px rgba(0,0,0,0.12);position:relative;}
+.tristat-oval::before{content:'';position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(0,0,0,0.12);}
+.tristat-box.ame-box .tristat-oval{border-color:var(--op-gold);}
+input.tristat-input{background:transparent;border:none;font-family:'IM Fell English',serif;font-size:1.05rem;font-weight:bold;color:var(--ink);text-align:center;width:38px;outline:none;}
+input.tristat-input:focus{color:var(--op-red);}
+.tristat-sub{font-family:'Cinzel',serif;font-size:0.42rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-faded);text-align:center;line-height:1.45;}
+.double-badge{position:absolute;top:4px;right:5px;font-family:'Cinzel',serif;font-size:0.38rem;font-weight:700;text-transform:uppercase;background:var(--op-red);color:var(--parchment-light);padding:1px 5px;border-radius:3px;}
+
+/* MID GRID */
+.mid-grid{display:grid;grid-template-columns:190px 1fr;gap:14px;margin-bottom:14px;}
+.char-image-box{border:2.5px solid var(--op-navy);border-radius:6px;background:rgba(26,39,68,0.12);min-height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;position:relative;transition:border-color 0.2s;-webkit-tap-highlight-color:transparent;}
+.char-image-box:hover{border-color:var(--op-red);}
+.char-image-box img{width:100%;height:100%;object-fit:cover;display:none;}
+.char-image-placeholder{font-family:'IM Fell English',serif;font-style:italic;color:var(--ink-faded);font-size:0.78rem;text-align:center;padding:12px;opacity:0.5;}
+.img-overlay{position:absolute;inset:0;background:rgba(26,39,68,0.72);display:flex;align-items:center;justify-content:center;color:var(--parchment-light);font-size:0.7rem;font-family:'Cinzel',serif;opacity:0;transition:opacity 0.2s;}
+.char-image-box:hover .img-overlay,.char-image-box:active .img-overlay{opacity:1;}
+.right-col{display:flex;flex-direction:column;gap:10px;}
+
+/* VITAUX */
+.vitals-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;}
+.vital-box{background:rgba(26,39,68,0.06);border:1.5px solid var(--op-navy);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;}
+.vital-label{font-family:'Cinzel',serif;font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--op-navy);}
+.bar-wrap{height:18px;border:1.5px solid var(--op-navy);border-radius:9px;background:var(--parchment-light);overflow:hidden;}
+.bar-fill-pv{height:100%;border-radius:7px;transition:width 0.3s ease;background:linear-gradient(90deg,var(--op-red-dark),var(--op-red));}
+.bar-nums{font-family:'IM Fell English',serif;font-size:0.72rem;color:var(--ink);display:flex;align-items:center;gap:2px;}
+.bar-nums input{width:28px;background:transparent;border:none;border-bottom:1px solid rgba(26,39,68,0.4);font-family:'IM Fell English',serif;font-size:0.72rem;text-align:center;outline:none;color:var(--ink);padding:1px;}
+input.vitesse-input{background:transparent;border:none;border-bottom:1.5px solid rgba(26,39,68,0.35);font-family:'Cinzel Decorative',cursive;font-size:1.05rem;color:var(--op-navy);text-align:center;width:48px;outline:none;}
+.armure-shield{width:46px;height:52px;margin:0 auto;clip-path:polygon(50% 0%,100% 15%,100% 75%,50% 100%,0% 75%,0% 15%);background:var(--op-navy);display:flex;align-items:center;justify-content:center;}
+.armure-inner-shield{width:38px;height:44px;clip-path:polygon(50% 0%,100% 15%,100% 75%,50% 100%,0% 75%,0% 15%);background:var(--parchment-light);display:flex;align-items:center;justify-content:center;}
+.armure-inner-shield input{width:30px;background:transparent;border:none;font-family:'IM Fell English',serif;font-size:0.95rem;font-weight:bold;text-align:center;outline:none;color:var(--ink);}
+.insp-label{font-family:'Cinzel',serif;font-size:0.55rem;font-weight:700;letter-spacing:0.1em;color:var(--op-navy);white-space:nowrap;}
+.inspiration-track{display:flex;gap:5px;flex-wrap:wrap;}
+.insp-pip{width:15px;height:15px;border:1.5px solid var(--op-navy);border-radius:50%;background:var(--parchment);cursor:pointer;transition:background 0.15s;flex-shrink:0;-webkit-tap-highlight-color:transparent;}
+.insp-pip.filled{background:var(--op-gold);}
+
+/* TRAITS */
+.traits-section{background:rgba(26,39,68,0.04);border:2px solid var(--op-navy);border-radius:8px;padding:10px 12px;}
+.traits-title{font-family:'Cinzel Decorative',cursive;font-size:0.78rem;color:var(--op-navy);margin-bottom:8px;letter-spacing:0.08em;}
+.traits-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.trait-card{display:flex;flex-direction:column;gap:3px;padding:7px 10px;background:rgba(255,255,255,0.25);border:1.5px solid rgba(26,39,68,0.3);border-radius:6px;position:relative;}
+.trait-card.innate{border-left:3px solid var(--op-gold);}
+.trait-card.passive{border-left:3px solid var(--op-red);}
+.trait-header{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.trait-name{font-family:'Cinzel',serif;font-size:0.62rem;font-weight:700;color:var(--op-navy);}
+.trait-tag{font-family:'Cinzel',serif;font-size:0.4rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;padding:2px 5px;border-radius:3px;}
+.trait-tag.innee{background:var(--op-gold);color:#1a0f00;}
+.trait-tag.passif{background:var(--op-red);color:var(--parchment-light);}
+.trait-desc{font-family:'IM Fell English',serif;font-size:0.72rem;color:var(--ink-faded);line-height:1.45;font-style:italic;}
+.chanceux-btn{font-family:'Cinzel',serif;font-size:0.5rem;font-weight:700;text-transform:uppercase;padding:3px 8px;border:1.5px solid var(--op-gold);border-radius:4px;background:transparent;color:var(--op-gold);cursor:pointer;transition:all 0.15s;margin-top:3px;align-self:flex-start;}
+.chanceux-btn:hover{background:var(--op-gold);color:var(--ink);}
+.chanceux-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.chanceux-used{font-family:'Cinzel',serif;font-size:0.45rem;color:var(--ink-faded);font-style:italic;margin-top:2px;}
+
+/* COMBAT */
+.combat-panel{background:rgba(26,39,68,0.07);border:1.5px solid var(--op-navy);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;}
+.combat-lbl{font-family:'Cinzel',serif;font-size:0.58rem;font-weight:700;text-transform:uppercase;color:var(--op-navy);}
+.combat-row{display:flex;gap:6px;align-items:center;}
+.dmg-input{width:60px;padding:4px 6px;border:1.5px solid var(--op-navy);border-radius:4px;background:var(--parchment-light);font-family:'IM Fell English',serif;font-size:0.9rem;font-weight:bold;text-align:center;color:var(--op-red);outline:none;}
+.dmg-btn{font-family:'Cinzel',serif;font-size:0.58rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:5px 12px;border:1.5px solid var(--op-navy);border-radius:4px;background:var(--op-navy);color:var(--parchment);cursor:pointer;transition:background 0.15s;}
+.dmg-btn:hover{background:var(--op-red);}
+.combat-status{font-family:'IM Fell English',serif;font-style:italic;font-size:0.7rem;color:var(--ink-faded);min-height:14px;}
+.combat-status.danger{color:var(--op-red);font-weight:bold;font-style:normal;}
+
+/* ══════════════════════════
+   MASTERY SYSTEM (Lookism style)
+══════════════════════════ */
+.mastery-section{background:rgba(0,0,0,0.06);border:2px solid var(--op-navy);border-radius:10px;padding:12px 14px 14px;margin-top:2px;}
+.mastery-section-title{font-family:'Cinzel Decorative',cursive;font-size:0.9rem;color:var(--op-navy);letter-spacing:0.12em;margin-bottom:12px;text-align:center;}
+.mastery-bars{display:flex;flex-direction:column;gap:14px;}
+
+/* Une barre mastery */
+.mastery-block{border-radius:8px;padding:10px 12px;position:relative;overflow:hidden;}
+.mastery-block.force-blk{background:linear-gradient(135deg,rgba(185,28,28,0.08),rgba(185,28,28,0.03));border:2px solid var(--m-force);}
+.mastery-block.speed-blk{background:linear-gradient(135deg,rgba(217,119,6,0.08),rgba(217,119,6,0.03));border:2px solid var(--m-speed);}
+.mastery-block.tech-blk{background:linear-gradient(135deg,rgba(29,78,216,0.08),rgba(29,78,216,0.03));border:2px solid var(--m-tech);}
+.mastery-block.res-blk{background:linear-gradient(135deg,rgba(21,128,61,0.08),rgba(21,128,61,0.03));border:2px solid var(--m-res);}
+.mastery-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+.mastery-title-row{display:flex;align-items:center;gap:7px;}
+.mastery-icon{font-size:1.1rem;}
+.mastery-name{font-family:'Cinzel Decorative',cursive;font-size:0.78rem;letter-spacing:0.1em;}
+.mastery-name.force-c{color:var(--m-force);}
+.mastery-name.speed-c{color:var(--m-speed);}
+.mastery-name.tech-c{color:var(--m-tech);}
+.mastery-name.res-c{color:var(--m-res);}
+.mastery-lvl-badge{font-family:'Cinzel Decorative',cursive;font-size:0.65rem;padding:2px 8px;border-radius:4px;color:white;letter-spacing:0.06em;}
+.mastery-lvl-badge.force-c{background:var(--m-force);}
+.mastery-lvl-badge.speed-c{background:var(--m-speed);}
+.mastery-lvl-badge.tech-c{background:var(--m-tech);}
+.mastery-lvl-badge.res-c{background:var(--m-res);}
+.mastery-pts{font-family:'Cinzel Decorative',cursive;font-size:0.85rem;color:var(--ink-faded);}
+
+/* Barre principale */
+.mastery-bar-wrap{position:relative;height:22px;border-radius:11px;background:var(--parchment-light);overflow:hidden;margin-bottom:4px;border:2px solid;}
+.mastery-bar-wrap.force-c{border-color:var(--m-force);box-shadow:0 0 8px rgba(185,28,28,0.2);}
+.mastery-bar-wrap.speed-c{border-color:var(--m-speed);box-shadow:0 0 8px rgba(217,119,6,0.2);}
+.mastery-bar-wrap.tech-c{border-color:var(--m-tech);box-shadow:0 0 8px rgba(29,78,216,0.2);}
+.mastery-bar-wrap.res-c{border-color:var(--m-res);box-shadow:0 0 8px rgba(21,128,61,0.2);}
+.mastery-fill{height:100%;border-radius:9px;transition:width 0.6s cubic-bezier(0.34,1.56,0.64,1);position:relative;}
+.mastery-fill.force-c{background:linear-gradient(90deg,#7f1d1d,var(--m-force),var(--m-force-l));background-size:200%;animation:mShimmer 3s linear infinite;}
+.mastery-fill.speed-c{background:linear-gradient(90deg,#92400e,var(--m-speed),var(--m-speed-l));background-size:200%;animation:mShimmer 2.5s linear infinite;}
+.mastery-fill.tech-c{background:linear-gradient(90deg,#831843,var(--m-tech),var(--m-tech-l));background-size:200%;animation:mShimmer 3.5s linear infinite;}
+.mastery-fill.res-c{background:linear-gradient(90deg,#14532d,var(--m-res),var(--m-res-l));background-size:200%;animation:mShimmer 3s linear infinite;}
+@keyframes mShimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+/* Seuils visuels sur la barre */
+.mastery-tick{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,0.5);z-index:2;}
+
+/* Paliers texte */
+.mastery-tiers{display:flex;justify-content:space-between;padding:0 2px;margin-bottom:7px;}
+.mastery-tier-lbl{font-family:'Cinzel',serif;font-size:0.38rem;color:var(--ink-faded);opacity:0.7;text-align:center;}
+
+/* Effet actif du palier */
+.mastery-effect{font-family:'IM Fell English',serif;font-style:italic;font-size:0.72rem;color:var(--ink-faded);background:rgba(0,0,0,0.04);border-radius:4px;padding:4px 8px;border-left:3px solid;margin-bottom:7px;}
+.mastery-effect.force-c{border-color:var(--m-force);}
+.mastery-effect.speed-c{border-color:var(--m-speed);}
+.mastery-effect.tech-c{border-color:var(--m-tech);}
+.mastery-effect.res-c{border-color:var(--m-res);}
+.mastery-effect strong{color:var(--ink);font-style:normal;}
+
+/* Contrôles mastery */
+.mastery-controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+.m-dice-input{width:38px;padding:3px 4px;border-radius:4px;background:var(--parchment-light);font-family:'IM Fell English',serif;font-size:0.85rem;font-weight:bold;text-align:center;color:var(--ink);outline:none;}
+.m-dice-input.force-c{border:1.5px solid var(--m-force);}
+.m-dice-input.speed-c{border:1.5px solid var(--m-speed);}
+.m-dice-input.tech-c{border:1.5px solid var(--m-tech);}
+.m-dice-input.res-c{border:1.5px solid var(--m-res);}
+.m-tag{font-family:'Cinzel',serif;font-size:0.6rem;font-weight:700;color:var(--ink-faded);}
+.m-btn{font-family:'Cinzel',serif;font-size:0.55rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:5px 10px;border-radius:4px;color:white;cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.m-btn.force-c{border:1.5px solid var(--m-force);background:var(--m-force);}
+.m-btn.force-c:hover{background:#991b1b;}
+.m-btn.speed-c{border:1.5px solid var(--m-speed);background:var(--m-speed);}
+.m-btn.speed-c:hover{background:#b45309;}
+.m-btn.tech-c{border:1.5px solid var(--m-tech);background:var(--m-tech);}
+.m-btn.tech-c:hover{background:#1e40af;}
+.m-btn.res-c{border:1.5px solid var(--m-res);background:var(--m-res);}
+.m-btn.res-c:hover{background:#166534;}
+.m-btn.ghost{background:var(--parchment-light);color:var(--ink);border-color:rgba(26,39,68,0.3);}
+.m-btn.ghost:hover{background:var(--parchment-dark);}
+.m-result{font-family:'Cinzel',serif;font-size:0.62rem;font-weight:700;letter-spacing:0.04em;min-height:14px;overflow:hidden;max-height:0;transition:max-height 0.3s;margin-top:3px;width:100%;}
+.m-result.show{max-height:30px;}
+.m-result.force-c{color:var(--m-force);}
+.m-result.speed-c{color:var(--m-speed);}
+.m-result.tech-c{color:var(--m-tech);}
+.m-result.res-c{color:var(--m-res);}
+
+/* Résistance a aussi une jauge de réduction active */
+.res-bonus-display{font-family:'Cinzel Decorative',cursive;font-size:0.7rem;color:var(--m-res);text-shadow:0 0 6px var(--m-res-g);margin-left:auto;}
+
+/* OWN PATH */
+.own-path-section{background:linear-gradient(135deg,rgba(13,13,13,0.12),rgba(13,13,13,0.03));border:2px solid var(--own-black);border-radius:10px;padding:12px 14px 14px;position:relative;overflow:hidden;}
+.own-path-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(200,200,200,0.07),transparent 65%);pointer-events:none;}
+.own-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.own-title-wrap{display:flex;align-items:center;gap:7px;}
+.own-icon{font-size:1.2rem;animation:ownPulse 4s ease-in-out infinite;}
+@keyframes ownPulse{0%,100%{filter:drop-shadow(0 0 2px rgba(0,0,0,0.8));opacity:0.7;}50%{filter:drop-shadow(0 0 10px rgba(0,0,0,0.5));opacity:1;}}
+.own-title{font-family:'Cinzel Decorative',cursive;font-size:0.88rem;color:var(--own-black);letter-spacing:0.12em;}
+.own-counter{font-family:'Cinzel Decorative',cursive;font-size:1.05rem;color:var(--own-gray);}
+.own-counter span{font-size:0.6rem;color:var(--ink-faded);font-family:'Cinzel',serif;}
+.own-bar-wrap{position:relative;height:28px;border:2.5px solid var(--own-black);border-radius:14px;background:#f0ece0;overflow:hidden;margin-bottom:3px;box-shadow:inset 0 2px 5px rgba(0,0,0,0.2);}
+.own-fill{height:100%;background:linear-gradient(90deg,#0d0d0d 0%,#2a2a2a 30%,#555 60%,#888 80%,#bbb 95%,#e0e0e0 100%);background-size:200% 100%;border-radius:12px;transition:width 0.6s cubic-bezier(0.34,1.56,0.64,1);animation:ownShimmer 5s linear infinite;}
+@keyframes ownShimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+.own-fill.maxed{animation:ownShimmer 1.5s linear infinite,ownGlowBar 1s ease-in-out infinite;}
+@keyframes ownGlowBar{0%,100%{box-shadow:inset 0 0 8px rgba(255,255,255,0.1);}50%{box-shadow:inset 0 0 20px rgba(255,255,255,0.3);}}
+.own-label-track{display:flex;justify-content:space-between;padding:0 2px;margin-bottom:10px;}
+.own-lbl-tick{font-family:'Cinzel',serif;font-size:0.4rem;color:var(--ink-faded);opacity:0.6;}
+.own-thresholds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;}
+.own-threshold-card{background:rgba(0,0,0,0.06);border:1px solid rgba(26,39,68,0.25);border-radius:6px;padding:7px 8px;position:relative;transition:border-color 0.3s,background 0.3s;}
+.own-threshold-card.active{border-color:var(--own-black);background:rgba(0,0,0,0.12);box-shadow:0 0 8px rgba(0,0,0,0.2);}
+.own-threshold-card.active::before{content:'';position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:var(--own-black);border-radius:6px 0 0 6px;}
+.own-thresh-title{font-family:'Cinzel',serif;font-size:0.52rem;font-weight:700;text-transform:uppercase;color:var(--ink);margin-bottom:3px;}
+.own-thresh-val{font-family:'Cinzel Decorative',cursive;font-size:0.7rem;color:var(--own-gray);}
+.own-thresh-desc{font-family:'IM Fell English',serif;font-style:italic;font-size:0.65rem;color:var(--ink-faded);line-height:1.4;margin-top:2px;}
+.acc-panel{background:rgba(0,0,0,0.05);border:1.5px solid rgba(26,39,68,0.3);border-radius:7px;padding:9px 11px;display:flex;flex-direction:column;gap:7px;margin-top:8px;}
+.acc-lbl{font-family:'Cinzel',serif;font-size:0.55rem;font-weight:700;text-transform:uppercase;color:var(--op-navy-mid);letter-spacing:0.08em;}
+.acc-roll-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.acc-nb-input{width:40px;padding:4px 5px;border:1.5px solid var(--op-navy);border-radius:4px;background:var(--parchment-light);font-family:'IM Fell English',serif;font-size:0.9rem;font-weight:bold;text-align:center;color:var(--ink);outline:none;}
+.acc-tag{font-family:'Cinzel',serif;font-size:0.65rem;font-weight:700;color:var(--ink-faded);}
+.acc-btn{font-family:'Cinzel',serif;font-size:0.58rem;font-weight:700;text-transform:uppercase;padding:5px 11px;border:1.5px solid var(--op-navy);border-radius:4px;background:var(--op-navy);color:white;cursor:pointer;transition:all 0.15s;}
+.acc-btn:hover{background:var(--op-navy-mid);}
+.acc-roll-result{font-family:'Cinzel',serif;font-size:0.68rem;font-weight:700;color:var(--op-navy-mid);letter-spacing:0.04em;overflow:hidden;max-height:0;transition:max-height 0.3s;}
+.acc-roll-result.show{max-height:30px;}
+.own-manual-row{display:flex;align-items:center;gap:7px;margin-top:6px;flex-wrap:wrap;}
+.own-manual-lbl{font-family:'Cinzel',serif;font-size:0.52rem;font-weight:700;text-transform:uppercase;color:var(--ink-faded);}
+.own-manual-input{width:46px;padding:3px 4px;border:1.5px solid var(--own-black);border-radius:4px;background:transparent;font-family:'IM Fell English',serif;font-size:0.8rem;text-align:center;color:var(--ink);outline:none;}
+.own-manual-btn{font-family:'Cinzel',serif;font-size:0.52rem;font-weight:700;text-transform:uppercase;padding:4px 10px;border:1.5px solid rgba(26,39,68,0.3);border-radius:4px;background:var(--parchment-light);color:var(--ink);cursor:pointer;transition:background 0.15s;}
+.own-manual-btn:hover{background:var(--parchment-dark);}
+.own-release-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-top:6px;border-top:1px solid rgba(0,0,0,0.12);margin-top:4px;}
+.own-release-lbl{font-family:'Cinzel',serif;font-size:0.6rem;font-weight:700;text-transform:uppercase;color:var(--own-black);}
+.own-spend-input{width:48px;padding:3px 5px;border:1.5px solid var(--own-black);border-radius:4px;background:transparent;font-family:'IM Fell English',serif;font-size:0.82rem;text-align:center;color:var(--ink);outline:none;}
+.own-release-btn{padding:7px 14px;border:2px solid var(--own-black);border-radius:6px;background:var(--own-black);color:var(--parchment-light);cursor:pointer;font-family:'Cinzel Decorative',cursive;font-size:0.7rem;transition:all 0.2s;-webkit-tap-highlight-color:transparent;}
+.own-release-btn:hover{background:var(--own-gray);}
+.own-release-btn:disabled{opacity:0.35;cursor:not-allowed;}
+
+/* OWN PATH OVERLAY */
+.own-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity 0.4s;background:radial-gradient(ellipse at center,rgba(0,0,0,0.3) 0%,rgba(0,0,0,0.88) 100%);}
+.own-overlay.show{opacity:1;pointer-events:all;}
+.own-overlay-card{background:radial-gradient(ellipse at 30% 20%,#f5e6c0,#c9a96e);border:3px solid var(--own-black);border-radius:10px;padding:28px 36px;max-width:340px;width:90%;text-align:center;box-shadow:0 0 60px rgba(0,0,0,0.7);animation:cardPop 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes cardPop{from{transform:scale(0.6);opacity:0}to{transform:scale(1);opacity:1}}
+.own-overlay-icon{font-size:3rem;margin-bottom:8px;animation:ownPulse 2s infinite;}
+.own-overlay-title{font-family:'Cinzel Decorative',cursive;font-size:1.1rem;color:var(--own-black);margin-bottom:4px;}
+.own-overlay-sub{font-family:'IM Fell English',serif;font-style:italic;font-size:0.8rem;color:var(--ink-faded);margin-bottom:14px;}
+.own-overlay-body{font-family:'IM Fell English',serif;font-size:0.85rem;color:var(--ink);line-height:1.65;margin-bottom:20px;}
+.own-overlay-close{font-family:'Cinzel',serif;font-size:0.7rem;font-weight:700;text-transform:uppercase;padding:9px 22px;border:2px solid var(--own-black);border-radius:4px;cursor:pointer;background:var(--own-black);color:var(--parchment-light);transition:background 0.2s;}
+.own-overlay-close:hover{background:var(--own-gray);}
+
+/* NOTES */
+.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.notes-box{background:rgba(26,39,68,0.04);border:1.5px solid var(--op-navy);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;}
+.notes-box-title{font-family:'Cinzel',serif;font-size:0.62rem;font-weight:700;text-transform:uppercase;color:var(--op-navy);border-bottom:1px solid rgba(26,39,68,0.25);padding-bottom:4px;margin-bottom:2px;}
+textarea.notes-area{background:transparent;border:none;outline:none;resize:none;font-family:'IM Fell English',serif;font-size:0.82rem;color:var(--ink);line-height:1.6;width:100%;min-height:90px;}
+textarea.notes-area::placeholder{font-style:italic;opacity:0.4;}
+
+/* SORTS */
+.spells-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.spells-title,.inv-title{font-family:'Cinzel Decorative',cursive;font-size:1rem;color:var(--op-navy);}
+.add-spell-btn,.add-inv-btn{font-family:'Cinzel',serif;font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:6px 14px;border:2px solid var(--op-navy);border-radius:4px;background:var(--op-navy);color:var(--parchment);cursor:pointer;transition:background 0.15s;}
+.add-spell-btn:hover,.add-inv-btn:hover{background:var(--op-red);border-color:var(--op-red);}
+.spells-list,.inv-list{display:flex;flex-direction:column;gap:8px;}
+.spells-empty,.inv-empty{text-align:center;font-family:'IM Fell English',serif;font-style:italic;color:var(--ink-faded);font-size:0.85rem;padding:24px 0;opacity:0.6;}
+.spell-card{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:8px;background:rgba(26,39,68,0.04);border:1.5px solid var(--op-navy);border-radius:6px;padding:8px 10px;position:relative;transition:box-shadow 0.2s;}
+.spell-card.rolled{box-shadow:0 0 10px rgba(192,57,43,0.4);border-color:var(--op-red);animation:spellFlash 0.4s ease;}
+@keyframes spellFlash{0%{background:rgba(192,57,43,0.12)}100%{background:rgba(26,39,68,0.04)}}
+.spell-name-input,.inv-name-input{background:transparent;border:none;border-bottom:1.5px solid rgba(26,39,68,0.3);font-family:'IM Fell English',serif;font-size:0.9rem;font-weight:bold;color:var(--ink);outline:none;width:100%;padding:2px 3px;}
+.spell-name-input:focus,.inv-name-input:focus{border-bottom-color:var(--op-red);}
+.spell-name-input::placeholder,.inv-name-input::placeholder{font-style:italic;opacity:0.4;}
+.dice-selector,.inv-dice-selector{display:flex;align-items:center;gap:3px;}
+.dice-count-input,.inv-dice-count{width:28px;padding:3px 2px;border:1.5px solid var(--op-navy);border-radius:4px 0 0 4px;background:var(--parchment-light);font-family:'Cinzel',serif;font-size:0.7rem;font-weight:700;text-align:center;color:var(--ink);outline:none;}
+.dice-type-select,.inv-dice-type{padding:3px 4px;border:1.5px solid var(--op-navy);border-left:none;border-radius:0 4px 4px 0;background:var(--parchment-light);font-family:'Cinzel',serif;font-size:0.7rem;font-weight:700;color:var(--ink);outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;}
+.spell-bonus-input,.inv-bonus-input{width:36px;padding:3px 4px;border:1.5px solid rgba(26,39,68,0.3);border-radius:4px;background:transparent;font-family:'Cinzel',serif;font-size:0.7rem;font-weight:700;text-align:center;color:var(--ink);outline:none;}
+.spell-bonus-input::placeholder,.inv-bonus-input::placeholder{opacity:0.4;font-style:italic;}
+.roll-btn{font-family:'Cinzel Decorative',cursive;font-size:1rem;width:34px;height:34px;border-radius:6px;border:2px solid var(--op-navy);background:var(--parchment-light);cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;flex-shrink:0;}
+.roll-btn:hover{background:var(--op-navy);color:var(--parchment);transform:scale(1.1);}
+.roll-btn:active{transform:scale(0.95) rotate(20deg);}
+.spell-result,.inv-result{grid-column:1/-1;font-family:'Cinzel',serif;font-size:0.7rem;font-weight:700;color:var(--op-red);letter-spacing:0.06em;text-align:center;overflow:hidden;max-height:0;transition:max-height 0.3s ease,padding 0.3s;}
+.spell-result.show,.inv-result.show{max-height:40px;padding-top:4px;border-top:1px solid rgba(0,0,0,0.1);}
+.delete-spell-btn,.inv-delete-btn{position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;border:1px solid rgba(26,39,68,0.3);background:transparent;font-size:0.55rem;cursor:pointer;color:var(--ink-faded);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.15s,background 0.15s;line-height:1;}
+.spell-card:hover .delete-spell-btn,.inv-card:hover .inv-delete-btn{opacity:1;}
+.delete-spell-btn:hover,.inv-delete-btn:hover{background:var(--op-red);color:white;border-color:var(--op-red);}
+.inv-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.inv-card{display:grid;grid-template-columns:1fr auto auto auto auto;align-items:center;gap:8px;background:rgba(26,39,68,0.04);border:1.5px solid var(--op-navy);border-radius:6px;padding:8px 10px;position:relative;transition:box-shadow 0.2s,border-color 0.2s,background 0.2s;}
+.inv-card.no-dmg{grid-template-columns:1fr auto auto;}
+.inv-card.rolled{box-shadow:0 0 10px rgba(192,57,43,0.4);animation:spellFlash 0.4s ease;}
+.inv-type-select{font-family:'Cinzel',serif;font-size:0.58rem;font-weight:700;padding:3px 6px;border:1.5px solid rgba(26,39,68,0.3);border-radius:4px;background:var(--parchment-light);color:var(--ink);outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;}
+.inv-tier-badge{font-family:'Cinzel Decorative',cursive;font-size:0.6rem;font-weight:900;padding:3px 7px;border-radius:4px;color:white;cursor:pointer;white-space:nowrap;transition:transform 0.15s;text-shadow:0 1px 3px rgba(0,0,0,0.5);flex-shrink:0;}
+.inv-tier-badge:hover{transform:scale(1.08);}
+.inv-dice-d{font-family:'Cinzel',serif;font-size:0.68rem;font-weight:700;color:var(--ink);}
+.inv-roll-btn{font-family:'Cinzel Decorative',cursive;font-size:0.9rem;width:30px;height:30px;border-radius:6px;border:2px solid var(--op-red);background:var(--parchment-light);cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--op-red);}
+.inv-roll-btn:hover{background:var(--op-red);color:var(--parchment);transform:scale(1.1);}
+.inv-desc-input{grid-column:1/-1;background:rgba(0,0,0,0.04);border:1px solid rgba(26,39,68,0.25);border-radius:4px;font-family:'IM Fell English',serif;font-size:0.8rem;color:var(--ink);outline:none;resize:none;padding:5px 7px;line-height:1.5;width:100%;}
+.inv-desc-input::placeholder{font-style:italic;opacity:0.4;}
+.inv-desc-input:focus{border-color:var(--op-red);}
+
+/* ROUND + TOAST + SAVE */
+.round-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px auto 0;max-width:780px;background:var(--op-navy);border:2px solid var(--op-navy);border-radius:8px;padding:10px 20px;font-family:'Cinzel',serif;flex-wrap:wrap;}
+.round-lbl{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--parchment-light);}
+.round-num{font-family:'Cinzel Decorative',cursive;font-size:1.4rem;color:var(--op-gold-light);min-width:32px;text-align:center;}
+.round-btn{font-family:'Cinzel',serif;font-size:0.6rem;font-weight:700;text-transform:uppercase;padding:6px 16px;border:2px solid var(--parchment-light);border-radius:4px;background:transparent;color:var(--parchment-light);cursor:pointer;transition:all 0.15s;}
+.round-btn:hover{background:var(--parchment-light);color:var(--op-navy);}
+.round-btn.red{border-color:var(--op-red);color:var(--op-red);}
+.round-btn.red:hover{background:var(--op-red);color:white;}
+.roll-toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse at 30% 20%,#f5e6c0,#c9a96e);border:2px solid var(--op-red);border-radius:8px;padding:10px 24px;text-align:center;font-family:'Cinzel Decorative',cursive;font-size:1.4rem;color:var(--op-red);box-shadow:0 4px 20px rgba(0,0,0,0.4);opacity:0;pointer-events:none;transition:opacity 0.3s;z-index:998;white-space:nowrap;}
+.roll-toast.own{border-color:var(--own-black);color:var(--own-black);}
+.roll-toast.chanceux{border-color:var(--op-gold);color:var(--op-gold);}
+.roll-toast.force-t{border-color:var(--m-force);color:var(--m-force);}
+.roll-toast.speed-t{border-color:var(--m-speed);color:var(--m-speed);}
+.roll-toast.tech-t{border-color:var(--m-tech);color:var(--m-tech);}
+.roll-toast.res-t{border-color:var(--m-res);color:var(--m-res);}
+.roll-toast .roll-detail{font-family:'Cinzel',serif;font-size:0.6rem;font-weight:700;color:var(--ink-faded);display:block;margin-top:2px;}
+.roll-toast.show{opacity:1;}
+.save-bar{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap;padding:0 4px;}
+.btn{font-family:'Cinzel',serif;font-size:clamp(0.6rem,2.5vw,0.72rem);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:clamp(8px,2vw,10px) clamp(12px,3vw,20px);border:2px solid var(--op-navy);border-radius:4px;cursor:pointer;transition:all 0.2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.btn-save{background:var(--op-navy);color:var(--parchment);}
+.btn-save:hover{background:var(--op-red);border-color:var(--op-red);}
+.btn-load{background:var(--op-navy);color:var(--parchment);}
+.btn-load:hover{background:var(--op-red);border-color:var(--op-red);}
+.toast{position:fixed;bottom:20px;right:16px;background:var(--op-navy);color:var(--parchment);font-family:'Cinzel',serif;font-size:0.72rem;padding:10px 16px;border-radius:4px;border-left:3px solid var(--op-red);opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:999;max-width:min(280px,calc(100vw - 32px));}
+.toast.show{opacity:1;}
+.toast.warn{border-left-color:var(--op-gold);}
+
+@media(max-width:640px){
+  body{padding:12px 8px 50px;}
+  .parchment{padding:12px 10px;}
+  .header{grid-template-columns:1fr;justify-items:center;gap:10px;}
+  .header-left{align-items:center;width:100%;}
+  .header-right{align-items:center;width:100%;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:6px 16px;}
+  .emblem-wrap{order:-1;}
+  .stats-grid-full{grid-template-columns:repeat(4,1fr);}
+  .mid-grid{grid-template-columns:1fr;}
+  .char-image-box{min-height:160px;}
+  .vitals-grid{grid-template-columns:1fr 1fr;}
+  .tristat-grid{grid-template-columns:1fr;}
+  .traits-grid{grid-template-columns:1fr;}
+  .notes-grid{grid-template-columns:1fr;}
+  .own-thresholds{grid-template-columns:1fr;}
+  .save-bar{flex-direction:column;align-items:stretch;gap:8px;padding:0;}
+  .btn{text-align:center;padding:13px 16px;font-size:0.75rem;}
+}
+@media(max-width:380px){.stats-grid-full{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+
+<div class="page-title-wrap">
+  <h1 class="page-title">⚓ Fiche de Personnage ⚓</h1>
+  <div class="page-subtitle">Kain N. White — La Voie Propre 🎩</div>
+</div>
+
+<div class="sheet-container">
+
+<!-- PAGE 1 -->
+<div class="parchment page1">
+  <div class="header">
+    <div class="header-left">
+      <div class="field-row"><span class="field-label">Nom :</span><input class="field-value" id="f-nom" type="text" placeholder="Kain N. White"></div>
+      <div class="field-row"><span class="field-label">Rôle :</span><input class="field-value" id="f-role" type="text" placeholder="..."></div>
+      <div class="field-row"><span class="field-label">Clan :</span><input class="field-value" id="f-clan" type="text" placeholder="Clan White"></div>
+    </div>
+    <div class="emblem-wrap">
+      <div class="emblem" id="emblem-click">
+        <div class="emblem-ph" id="race-ph"><span>⚔️</span></div>
+        <img id="race-img" alt="Race">
+        <div class="emblem-overlay">Changer</div>
+      </div>
+      <span class="emblem-race-label">Race</span>
+      <input class="emblem-race-input" id="f-race" type="text" placeholder="(race)">
+    </div>
+    <input type="file" id="race-img-upload" accept="image/*" style="display:none">
+    <div class="header-right">
+      <div class="field-row"><span class="field-label">Classe :</span><input class="field-value" id="f-classe" type="text" placeholder="—" style="min-width:80px;max-width:140px"></div>
+      <div class="field-row"><span class="field-label">Niveau :</span><input class="field-value" id="f-niveau" type="text" inputmode="numeric" placeholder="—" style="min-width:36px;max-width:60px" oninput="updateResistantBonus()"></div>
+      <div class="field-row"><span class="field-label">Âge :</span><input class="field-value" id="f-age" type="text" placeholder="18" style="min-width:36px;max-width:60px"></div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-section">
+    <div class="section-title">⚔ Caractéristiques</div>
+    <div class="stats-grid-full">
+      <div class="stat-box"><span class="stat-name">Force</span><div class="stat-oval"><input class="stat-input" id="s-force" type="text" inputmode="numeric" maxlength="3" placeholder="—" oninput="autoMod('force')"></div><div class="stat-mod-badge"><input class="mod-input" id="m-force" type="text" maxlength="4" placeholder="+0"></div></div>
+      <div class="stat-box"><span class="stat-name">Consti.</span><div class="stat-oval"><input class="stat-input" id="s-consti" type="text" inputmode="numeric" maxlength="3" placeholder="—" oninput="autoMod('consti')"></div><div class="stat-mod-badge"><input class="mod-input" id="m-consti" type="text" maxlength="4" placeholder="+0"></div></div>
+      <div class="stat-box"><span class="stat-name">Agilité</span><div class="stat-oval"><input class="stat-input" id="s-agilite" type="text" inputmode="numeric" maxlength="3" placeholder="—" oninput="autoMod('agilite')"></div><div class="stat-mod-badge"><input class="mod-input" id="m-agilite" type="text" maxlength="4" placeholder="+0"></div></div>
+      <div class="stat-box"><span class="stat-name">Intellig.</span><div class="stat-oval"><input class="stat-input" id="s-intell" type="text" inputmode="numeric" maxlength="3" placeholder="—" oninput="autoMod('intell')"></div><div class="stat-mod-badge"><input class="mod-input" id="m-intell" type="text" maxlength="4" placeholder="+0"></div></div>
+      <div class="stat-box"><span class="stat-name">Volonté</span><div class="stat-oval"><input class="stat-input" id="s-volonte" type="text" inputmode="numeric" maxlength="3" placeholder="—" oninput="autoMod('volonte')"></div><div class="stat-mod-badge"><input class="mod-input" id="m-volonte" type="text" maxlength="4" placeholder="+0"></div></div>
+      <div class="stat-box"><span class="stat-name">Charisme</span><div class="stat-oval"><input class="stat-input" id="s-charisme" type="text" inputmode="numeric" maxlength="3" placeholder="—" oninput="autoMod('charisme')"></div><div class="stat-mod-badge"><input class="mod-input" id="m-charisme" type="text" maxlength="4" placeholder="+0"></div></div>
+      <div class="stat-box"><span class="stat-name">Percept.</span><div class="stat-oval"><input class="stat-input" id="s-percept" type="text" inputmode="numeric" maxlength="3" placeholder="—" oninput="autoMod('percept')"></div><div class="stat-mod-badge"><input class="mod-input" id="m-percept" type="text" maxlength="4" placeholder="+0"></div></div>
+    </div>
+  </div>
+
+  <!-- CORPS / AME / ESPRIT -->
+  <div class="tristat-section">
+    <div class="section-title">✦ Corps · Âme · Esprit</div>
+    <div class="tristat-grid">
+      <div class="tristat-box"><span class="double-badge">×2 Fort</span><div class="tristat-name">Corps</div><div class="tristat-oval"><input class="tristat-input" id="t-corps" type="text" inputmode="numeric" maxlength="6" placeholder="—"></div><div class="tristat-sub">Points Bruts × 2 (Trait : Fort)</div></div>
+      <div class="tristat-box ame-box"><div class="tristat-name ame">Âme</div><div class="tristat-oval"><input class="tristat-input" id="t-ame" type="text" inputmode="numeric" maxlength="6" placeholder="—"></div><div class="tristat-sub">Puissance spirituelle &amp; connexion</div></div>
+      <div class="tristat-box"><span class="double-badge">×2 Sage</span><div class="tristat-name">Esprit</div><div class="tristat-oval"><input class="tristat-input" id="t-esprit" type="text" inputmode="numeric" maxlength="6" placeholder="—"></div><div class="tristat-sub">Points Bruts × 2 (Trait : Sage)</div></div>
+    </div>
+  </div>
+
+  <!-- IMAGE + DROITE -->
+  <div class="mid-grid">
+    <div>
+      <div class="char-image-box" id="char-img-box">
+        <div class="char-image-placeholder" id="img-placeholder">Toucher pour ajouter<br>une illustration</div>
+        <img id="char-img" alt="Personnage">
+        <div class="img-overlay">Changer l'image</div>
+      </div>
+      <input type="file" id="img-upload" accept="image/*" style="display:none">
+    </div>
+
+    <div class="right-col">
+      <!-- VITAUX -->
+      <div class="vitals-grid">
+        <div class="vital-box">
+          <span class="vital-label">Points de Vie</span>
+          <div class="bar-wrap"><div class="bar-fill-pv" id="pv-fill" style="width:100%"></div></div>
+          <div class="bar-nums"><input type="text" inputmode="numeric" id="pv-cur" value="20" oninput="updateBar('pv-cur','pv-max','pv-fill')"><span>/</span><input type="text" inputmode="numeric" id="pv-max" value="20" oninput="updateBar('pv-cur','pv-max','pv-fill')"></div>
+          <span style="font-family:'Cinzel',serif;font-size:0.4rem;color:var(--ink-faded);text-transform:uppercase;" id="resistant-bonus-txt"></span>
+        </div>
+        <div class="vital-box" style="align-items:center;">
+          <span class="vital-label">Armure</span>
+          <div class="armure-shield"><div class="armure-inner-shield"><input type="text" inputmode="numeric" id="armure-val" value="0" maxlength="2"></div></div>
+          <span style="font-family:'Cinzel',serif;font-size:0.4rem;color:var(--ink-faded);text-transform:uppercase;">Classe d'Armure</span>
+        </div>
+        <div class="vital-box" style="align-items:center;">
+          <span class="vital-label">Vitesse</span>
+          <input class="vitesse-input" id="f-vitesse" type="text" inputmode="numeric" placeholder="30">
+          <span style="font-family:'Cinzel',serif;font-size:0.4rem;color:var(--ink-faded);text-transform:uppercase;">m / round</span>
+          <span style="font-family:'Cinzel',serif;font-size:0.42rem;color:var(--m-speed);">Init. +2 (Sprinteur)</span>
+        </div>
+        <div class="vital-box">
+          <span class="vital-label">Inspiration</span>
+          <div class="inspiration-track"><div class="insp-pip" onclick="togglePip(this)"></div><div class="insp-pip" onclick="togglePip(this)"></div><div class="insp-pip" onclick="togglePip(this)"></div><div class="insp-pip" onclick="togglePip(this)"></div><div class="insp-pip" onclick="togglePip(this)"></div></div>
+        </div>
+      </div>
+
+      <!-- TRAITS -->
+      <div class="traits-section">
+        <div class="traits-title">✦ Traits Spéciaux</div>
+        <div class="traits-grid">
+          <div class="trait-card innate">
+            <div class="trait-header"><span class="trait-name">🍀 Chanceux</span><span class="trait-tag innee">Inné</span></div>
+            <div class="trait-desc">1×/combat : jet de touche avec <strong>avantage</strong> (2d20, garder le plus élevé).</div>
+            <button class="chanceux-btn" id="chanceux-btn" onclick="rollChanceux()">🍀 Activer</button>
+            <div class="chanceux-used" id="chanceux-used" style="display:none;">✓ Utilisé — <a href="#" onclick="resetChanceux();return false;" style="color:var(--op-gold);font-family:'Cinzel',serif;font-size:0.45rem;">Reset</a></div>
+          </div>
+          <div class="trait-card passive">
+            <div class="trait-header"><span class="trait-name">💪 Fort</span><span class="trait-tag passif">Passif</span></div>
+            <div class="trait-desc">Points Bruts attribués à <strong>Corps</strong> automatiquement doublés.</div>
+          </div>
+          <div class="trait-card passive">
+            <div class="trait-header"><span class="trait-name">🧠 Sage</span><span class="trait-tag passif">Passif</span></div>
+            <div class="trait-desc">Points Bruts attribués à <strong>Esprit</strong> automatiquement doublés.</div>
+          </div>
+          <div class="trait-card passive">
+            <div class="trait-header"><span class="trait-name">⚡ Sprinteur</span><span class="trait-tag passif">Passif</span></div>
+            <div class="trait-desc">Initiative permanentement augmentée de <strong>+2</strong>.</div>
+          </div>
+          <div class="trait-card passive">
+            <div class="trait-header"><span class="trait-name">🛡 Résistant</span><span class="trait-tag passif">Passif</span></div>
+            <div class="trait-desc">PV augmentés de <strong>2×niveau</strong> (et +2 par niveau gagné). <span id="resistant-calc" style="color:var(--m-res);font-style:normal;font-family:'Cinzel',serif;font-size:0.6rem;"></span></div>
+          </div>
+          <div class="trait-card passive">
+            <div class="trait-header"><span class="trait-name">🏋️ Hercule</span><span class="trait-tag passif">Passif</span></div>
+            <div class="trait-desc">Modificateur de <strong>Force</strong> augmenté de <strong>+1</strong> en permanence.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DÉGÂTS -->
+      <div class="combat-panel">
+        <span class="combat-lbl">⚔ Dégâts reçus</span>
+        <div class="combat-row">
+          <input type="number" id="dmg-input" class="dmg-input" placeholder="0" min="0" inputmode="numeric">
+          <button class="dmg-btn" onclick="receiveDamage()">Appliquer</button>
+        </div>
+        <div class="combat-status" id="combat-status">En attente de combat...</div>
+      </div>
+
+      <!-- OWN PATH -->
+      <div class="own-path-section">
+        <div class="own-header">
+          <div class="own-title-wrap"><span class="own-icon">🌑</span><span class="own-title">Own Path</span></div>
+          <div class="own-counter"><span id="own-cur-display">0</span> <span>/ 1000</span></div>
+        </div>
+        <div class="own-bar-wrap"><div class="own-fill" id="own-fill" style="width:0%"></div></div>
+        <div class="own-label-track">
+          <span class="own-lbl-tick">0</span><span class="own-lbl-tick">100</span><span class="own-lbl-tick">200</span><span class="own-lbl-tick">300</span><span class="own-lbl-tick">400</span><span class="own-lbl-tick">500</span><span class="own-lbl-tick">600</span><span class="own-lbl-tick">700</span><span class="own-lbl-tick">800</span><span class="own-lbl-tick">900</span><span class="own-lbl-tick">1000</span>
+        </div>
+        <div class="own-thresholds" id="own-thresholds">
+          <div class="own-threshold-card" data-min="0" data-max="299"><div class="own-thresh-title">Éveil</div><div class="own-thresh-val">0 — 299</div><div class="own-thresh-desc">Instinct brut. L'aura commence à se manifester.</div></div>
+          <div class="own-threshold-card" data-min="300" data-max="699"><div class="own-thresh-title">Accumulation</div><div class="own-thresh-val">300 — 699</div><div class="own-thresh-desc">Dégâts convertis en force. L'aura noire se densifie.</div></div>
+          <div class="own-threshold-card" data-min="700" data-max="1000"><div class="own-thresh-title">Destruction</div><div class="own-thresh-val">700 — 1000</div><div class="own-thresh-desc">Puissance absolue. Chaque frappe est une sentence.</div></div>
+        </div>
+        <div class="acc-panel">
+          <span class="acc-lbl">🩸 Coup reçu — accumuler (d10)</span>
+          <div class="acc-roll-row">
+            <input type="number" id="own-nb-dice" class="acc-nb-input" value="1" min="1" max="10" inputmode="numeric">
+            <span class="acc-tag">× d10</span>
+            <button class="acc-btn" onclick="rollOwn()">🎲 Lancer</button>
+          </div>
+          <div class="acc-roll-result" id="own-roll-result"></div>
+        </div>
+        <div class="own-manual-row">
+          <span class="own-manual-lbl">Manuel :</span>
+          <input type="number" id="own-manual-val" class="own-manual-input" placeholder="0" min="0" inputmode="numeric">
+          <button class="own-manual-btn" onclick="addOwnManual()">+ Ajouter</button>
+          <button class="own-manual-btn" onclick="resetOwn()" style="margin-left:auto;border-color:var(--own-black);color:var(--own-black);">Reset</button>
+        </div>
+        <div class="own-release-row">
+          <span class="own-release-lbl">⚡ Libérer</span>
+          <input type="number" id="own-spend-val" class="own-spend-input" placeholder="500" min="1" max="1000" inputmode="numeric">
+          <span class="own-manual-lbl" style="opacity:0.5">pts</span>
+          <button class="own-release-btn" id="own-release-btn" onclick="releaseOwn()" disabled>⚔ Déchaîner</button>
+        </div>
+      </div>
+
+    </div><!-- /right-col -->
+  </div><!-- /mid-grid -->
+
+  <!-- ══ MASTERY ══ -->
+  <div class="mastery-section">
+    <div class="mastery-section-title">⚡ Mastery — Voies de Combat</div>
+    <div class="mastery-bars">
+
+      <!-- FORCE -->
+      <div class="mastery-block force-blk">
+        <div class="mastery-top">
+          <div class="mastery-title-row">
+            <span class="mastery-icon">🔴</span>
+            <span class="mastery-name force-c">Force</span>
+            <span class="mastery-lvl-badge force-c" id="force-lvl-badge">Débutant</span>
+          </div>
+          <span class="mastery-pts"><span id="force-pts">0</span> / 100</span>
+        </div>
+        <div class="mastery-bar-wrap force-c">
+          <div class="mastery-fill force-c" id="force-fill" style="width:0%">
+            <div class="mastery-tick" style="left:30%"></div>
+            <div class="mastery-tick" style="left:60%"></div>
+            <div class="mastery-tick" style="left:90%"></div>
+          </div>
+        </div>
+        <div class="mastery-tiers">
+          <span class="mastery-tier-lbl">0</span><span class="mastery-tier-lbl">Brawler<br>25</span><span class="mastery-tier-lbl">Crusher<br>50</span><span class="mastery-tier-lbl">Titan<br>75</span><span class="mastery-tier-lbl">Légende<br>100</span>
+        </div>
+        <div class="mastery-effect force-c" id="force-effect">Débutant — <strong>+0 dégâts</strong> sur chaque attaque physique.</div>
+        <div class="mastery-controls">
+          <input type="number" id="force-dice-n" class="m-dice-input force-c" value="1" min="1" max="10" inputmode="numeric">
+          <span class="m-tag">× d6</span>
+          <button class="m-btn force-c" onclick="rollMastery('force')">🎲 Coup porté</button>
+          <input type="number" id="force-manual" class="m-dice-input force-c" placeholder="0" style="width:44px;" inputmode="numeric">
+          <button class="m-btn ghost" onclick="addMasteryManual('force')">+ Manuel</button>
+          <button class="m-btn ghost" onclick="resetMastery('force')" style="margin-left:auto;">Reset</button>
+        </div>
+        <div class="m-result force-c" id="force-result"></div>
+      </div>
+
+      <!-- SPEED -->
+      <div class="mastery-block speed-blk">
+        <div class="mastery-top">
+          <div class="mastery-title-row">
+            <span class="mastery-icon">⚡</span>
+            <span class="mastery-name speed-c">Speed</span>
+            <span class="mastery-lvl-badge speed-c" id="speed-lvl-badge">Débutant</span>
+          </div>
+          <span class="mastery-pts"><span id="speed-pts">0</span> / 100</span>
+        </div>
+        <div class="mastery-bar-wrap speed-c">
+          <div class="mastery-fill speed-c" id="speed-fill" style="width:0%">
+            <div class="mastery-tick" style="left:30%"></div>
+            <div class="mastery-tick" style="left:60%"></div>
+            <div class="mastery-tick" style="left:90%"></div>
+          </div>
+        </div>
+        <div class="mastery-tiers">
+          <span class="mastery-tier-lbl">0</span><span class="mastery-tier-lbl">Rapide<br>25</span><span class="mastery-tier-lbl">Éclair<br>50</span><span class="mastery-tier-lbl">Fantôme<br>75</span><span class="mastery-tier-lbl">Légende<br>100</span>
+        </div>
+        <div class="mastery-effect speed-c" id="speed-effect">Débutant — <strong>+0 initiative</strong>, déplacement normal.</div>
+        <div class="mastery-controls">
+          <input type="number" id="speed-dice-n" class="m-dice-input speed-c" value="1" min="1" max="10" inputmode="numeric">
+          <span class="m-tag">× d6</span>
+          <button class="m-btn speed-c" onclick="rollMastery('speed')">🎲 Esquive / Round</button>
+          <input type="number" id="speed-manual" class="m-dice-input speed-c" placeholder="0" style="width:44px;" inputmode="numeric">
+          <button class="m-btn ghost" onclick="addMasteryManual('speed')">+ Manuel</button>
+          <button class="m-btn ghost" onclick="resetMastery('speed')" style="margin-left:auto;">Reset</button>
+        </div>
+        <div class="m-result speed-c" id="speed-result"></div>
+      </div>
+
+      <!-- RÉSISTANCE -->
+      <div class="mastery-block res-blk">
+        <div class="mastery-top">
+          <div class="mastery-title-row">
+            <span class="mastery-icon">🟢</span>
+            <span class="mastery-name res-c">Résistance</span>
+            <span class="mastery-lvl-badge res-c" id="res-lvl-badge">Légende</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="res-bonus-display" id="res-reduction">Mastery: 100/100</span>
+            <span class="mastery-pts"><span id="res-pts">100</span> / 100</span>
+          </div>
+        </div>
+        <div class="mastery-bar-wrap res-c">
+          <div class="mastery-fill res-c" id="res-fill" style="width:100%">
+            <div class="mastery-tick" style="left:25%"></div>
+            <div class="mastery-tick" style="left:50%"></div>
+            <div class="mastery-tick" style="left:75%"></div>
+          </div>
+        </div>
+        <div class="mastery-tiers">
+          <span class="mastery-tier-lbl">0</span><span class="mastery-tier-lbl">Solide<br>25</span><span class="mastery-tier-lbl">Roc<br>50</span><span class="mastery-tier-lbl">Inébr.<br>75</span><span class="mastery-tier-lbl">Légende<br>100</span>
+        </div>
+        <div class="mastery-effect res-c" id="res-effect">Réduction de dégâts : <strong>basée sur le niveau de mastery</strong> + régénère 1 PV/round.</div>
+        <div class="mastery-controls">
+          <input type="number" id="res-dice-n" class="m-dice-input res-c" value="1" min="1" max="10" inputmode="numeric">
+          <span class="m-tag">× d6</span>
+          <button class="m-btn res-c" onclick="rollMastery('res')">🎲 Coup encaissé</button>
+          <input type="number" id="res-manual" class="m-dice-input res-c" placeholder="0" style="width:44px;" inputmode="numeric">
+          <button class="m-btn ghost" onclick="addMasteryManual('res')">+ Manuel</button>
+          <button class="m-btn ghost" onclick="resetMastery('res')" style="margin-left:auto;">Reset</button>
+        </div>
+        <div class="m-result res-c" id="res-result"></div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /page1 -->
+
+<div class="page-label">✦ &nbsp; Compétences &amp; Traits &nbsp; ✦</div>
+<div class="parchment page2">
+  <div class="section-title" style="margin-bottom:14px;">✦ Compétences &amp; Traits</div>
+  <div class="notes-grid">
+    <div class="notes-box"><div class="notes-box-title">Compétences &amp; Traits</div><textarea class="notes-area" id="notes-competences" placeholder="Arts martiaux, survie, intimidation, instinct au combat..."></textarea></div>
+    <div class="notes-box"><div class="notes-box-title">Historique &amp; Personnalité</div><textarea class="notes-area" id="notes-historique" placeholder="Né dans le clan White, seul survivant, forgé par l'arène..."></textarea></div>
+    <div class="notes-box"><div class="notes-box-title">Liens &amp; Alliés</div><textarea class="notes-area" id="notes-liens" placeholder="Jin, Keana..."></textarea></div>
+    <div class="notes-box"><div class="notes-box-title">Défauts &amp; Faiblesses</div><textarea class="notes-area" id="notes-defauts" placeholder="Combat instinctif, méfiance, passé qui le hante..."></textarea></div>
+  </div>
+</div>
+
+<div class="page-label">✦ &nbsp; Sorts &amp; Capacités &nbsp; ✦</div>
+<div class="parchment page2">
+  <div class="spells-header"><div class="spells-title">✦ Sorts &amp; Capacités</div><button class="add-spell-btn" onclick="addSpell()">+ Ajouter</button></div>
+  <div class="spells-list" id="spells-list"><div class="spells-empty" id="spells-empty">Aucune capacité — clique sur « + Ajouter »</div></div>
+</div>
+
+<div class="page-label">✦ &nbsp; Objets &amp; Inventaire &nbsp; ✦</div>
+<div class="parchment page3">
+  <div class="inv-header"><div class="inv-title">✦ Objets &amp; Inventaire</div><button class="add-inv-btn" onclick="addInventoryItem()">+ Ajouter</button></div>
+  <div class="inv-list" id="inv-list"><div class="inv-empty" id="inv-empty">Aucun item — clique sur « + Ajouter »</div></div>
+</div>
+
+</div><!-- /sheet-container -->
+
+<div class="own-overlay" id="own-overlay">
+  <div class="own-overlay-card">
+    <div class="own-overlay-icon">🌑</div>
+    <div class="own-overlay-title">OWN PATH — DESTRUCTION</div>
+    <div class="own-overlay-sub">1000 points — la voie propre est à son apogée</div>
+    <div class="own-overlay-body">L'aura noire de Kain enveloppe tout autour de lui.<br>Chaque coup est une sentence.<br><em>Le symbole de la destruction est prêt à se déchaîner.</em></div>
+    <button class="own-overlay-close" onclick="document.getElementById('own-overlay').classList.remove('show')">Je suis prêt</button>
+  </div>
+</div>
+
+<div class="round-bar">
+  <span>⚓</span><span class="round-lbl">Round</span>
+  <span class="round-num" id="round-num">1</span>
+  <button class="round-btn" onclick="nextRound()">Round suivant →</button>
+  <button class="round-btn red" onclick="newCombat()">Nouveau combat</button>
+</div>
+
+<div class="roll-toast" id="roll-toast"><span id="roll-total">0</span><span class="roll-detail" id="roll-detail"></span></div>
+
+<div class="save-bar">
+  <button class="btn btn-save" onclick="saveData()">💾 Sauvegarder</button>
+  <button class="btn btn-load" onclick="loadData()">📂 Charger</button>
+  <button class="btn btn-load" onclick="exportData()">📤 Exporter JSON</button>
+  <button class="btn btn-load" onclick="importData()">📥 Importer JSON</button>
+</div>
+<input type="file" id="json-import" accept=".json" style="display:none">
+<div class="toast" id="toast"></div>
+
+<script>
+const STATS=['force','consti','agilite','intell','volonte','charisme','percept'];
+const TEXT_FIELDS=['nom','role','clan','race','classe','niveau','age','force','consti','agilite','intell','volonte','charisme','percept','pv-cur','pv-max','armure-val','vitesse'];
+const MOD_FIELDS=STATS.map(s=>'m-'+s);
+const TRISTAT_FIELDS=['corps','ame','esprit'];
+const NOTE_FIELDS=['notes-competences','notes-historique','notes-liens','notes-defauts'];
+const DICE_TYPES=[4,6,8,10,12,20,100];
+const OWN_MAX=1000, M_MAX=100;
+
+let currentRound=1, ownValue=0, ownWasMaxed=false, chanceuxUsed=false;
+
+// ══ MASTERY CONFIG (barres sur 100) ══
+const MASTERY_TIERS = {
+  force:[
+    {min:0,  max:24,  name:'Débutant', badge:'Débutant', effect:'<strong>+0 dégâts</strong> sur chaque attaque physique.'},
+    {min:25, max:49,  name:'Brawler',  badge:'Brawler',  effect:'<strong>+1d4 dégâts</strong> sur chaque attaque physique.'},
+    {min:50, max:74,  name:'Crusher',  badge:'Crusher',  effect:'<strong>+1d6 dégâts</strong> + chance de renverser la cible.'},
+    {min:75, max:99,  name:'Titan',    badge:'Titan',    effect:'<strong>+1d8 dégâts</strong> + les attaques ignorent 2 points d\'armure.'},
+    {min:100,max:100, name:'Légende',  badge:'Légende',  effect:'<strong>+1d10 dégâts</strong> + les attaques fracassent armure et gardes.'},
+  ],
+  speed:[
+    {min:0,  max:24,  name:'Débutant', badge:'Débutant', effect:'<strong>+0 initiative</strong>, déplacement normal.'},
+    {min:25, max:49,  name:'Rapide',   badge:'Rapide',   effect:'<strong>+1 initiative</strong>, +1 esquive passive.'},
+    {min:50, max:74,  name:'Éclair',   badge:'Éclair',   effect:'<strong>+2 initiative</strong>, peut esquiver une attaque/round gratuitement.'},
+    {min:75, max:99,  name:'Fantôme',  badge:'Fantôme',  effect:'<strong>+3 initiative</strong>, +2 attaques d\'opportunité par round.'},
+    {min:100,max:100, name:'Légende',  badge:'Légende',  effect:'<strong>+4 initiative</strong>, déplacement doublé, quasi-intouchable.'},
+  ],
+  res:[
+    {min:0,  max:24,  name:'Débutant',     badge:'Débutant',     effect:'Réduction de dégâts : <strong>basée sur le niveau de mastery</strong>.'},
+    {min:25, max:49,  name:'Solide',       badge:'Solide',       effect:'Réduction de dégâts : <strong>basée sur le niveau de mastery</strong>.'},
+    {min:50, max:74,  name:'Roc',          badge:'Roc',          effect:'Réduction de dégâts : <strong>basée sur le niveau de mastery</strong> + saignements -50%.'},
+    {min:75, max:99,  name:'Inébranlable', badge:'Inébranlable', effect:'Réduction de dégâts : <strong>basée sur le niveau de mastery</strong> + immunisé stun mineur.'},
+    {min:100,max:100, name:'Légende',      badge:'Légende',      effect:'Réduction de dégâts : <strong>basée sur le niveau de mastery</strong> + régénère 1 PV/round.'},
+  ],
+};
+
+let masteryVals = {force:0, speed:0, res:100};
+
+function getMasteryTier(key, pts){
+  return MASTERY_TIERS[key].slice().reverse().find(t=>pts>=t.min) || MASTERY_TIERS[key][0];
+}
+function setMastery(key, val){
+  if(!MASTERY_TIERS[key])return;
+  masteryVals[key]=Math.min(M_MAX,Math.max(0,val));
+  const pts=masteryVals[key];
+  const pct=(pts/M_MAX)*100;
+  document.getElementById(key+'-fill').style.width=pct+'%';
+  document.getElementById(key+'-pts').textContent=pts;
+  const tier=getMasteryTier(key,pts);
+  document.getElementById(key+'-lvl-badge').textContent=tier.badge;
+  document.getElementById(key+'-effect').innerHTML=tier.effect;
+  if(key==='res'){
+    document.getElementById('res-reduction').textContent='Mastery: '+pts+'/100';
+  }
+}
+function rollMastery(key){
+  const nb=Math.max(1,parseInt(document.getElementById(key+'-dice-n').value)||1);
+  const rolls=[];for(let i=0;i<nb;i++)rolls.push(Math.floor(Math.random()*6)+1);
+  const sum=rolls.reduce((a,b)=>a+b,0);
+  const detail=nb>1?'('+rolls.join('+')+')':'';
+  setMastery(key,masteryVals[key]+sum);
+  const labels={force:'Force',speed:'Speed',res:'Résistance'};
+  const resultEl=document.getElementById(key+'-result');
+  resultEl.textContent='+'+ sum+' '+labels[key]+(detail?' '+detail:'');
+  resultEl.classList.add('show');
+  showRollToast(sum,nb+'d6',labels[key]+' Mastery',key+'-t');
+  setTimeout(()=>resultEl.classList.remove('show'),6000);
+}
+function addMasteryManual(key){
+  const v=parseInt(document.getElementById(key+'-manual').value)||0;
+  if(v<=0)return;
+  setMastery(key,masteryVals[key]+v);
+  document.getElementById(key+'-manual').value='';
+  showToast('+'+v+' Mastery');
+}
+function resetMastery(key){setMastery(key,0);showToast('Mastery réinitialisé.');}
+function getMasteryReduction(){return 0;} // Mécanique % à définir plus tard
+
+// ══ RÉSISTANT BONUS ══
+function updateResistantBonus(){
+  const niv=parseInt(document.getElementById('f-niveau').value)||0;
+  const bonus=niv*2;
+  const calcEl=document.getElementById('resistant-calc');
+  if(calcEl)calcEl.textContent=niv>0?'(+'+bonus+' PV)':'';
+  const bonusTxt=document.getElementById('resistant-bonus-txt');
+  if(bonusTxt)bonusTxt.textContent=niv>0?'Résistant: +'+bonus+' PV inclus':'';
+}
+
+// ══ OWN PATH ══
+function setOwn(val){
+  ownValue=Math.min(1000,Math.max(0,val));
+  document.getElementById('own-cur-display').textContent=ownValue;
+  const pct=(ownValue/1000)*100;
+  const fill=document.getElementById('own-fill');
+  fill.style.width=pct+'%';
+  fill.classList.toggle('maxed',ownValue>=1000);
+  document.getElementById('own-release-btn').disabled=ownValue<=0;
+  document.querySelectorAll('.own-threshold-card').forEach(c=>{c.classList.toggle('active',ownValue>=parseInt(c.dataset.min)&&ownValue<=parseInt(c.dataset.max));});
+  if(ownValue>=1000&&!ownWasMaxed){ownWasMaxed=true;document.getElementById('own-overlay').classList.add('show');}
+  if(ownValue<1000)ownWasMaxed=false;
+}
+function rollOwn(){
+  const nb=Math.max(1,parseInt(document.getElementById('own-nb-dice').value)||1);
+  const rolls=[];for(let i=0;i<nb;i++)rolls.push(Math.floor(Math.random()*10)+1);
+  const sum=rolls.reduce((a,b)=>a+b,0);
+  const detail=nb>1?'('+rolls.join('+')+')':'';
+  const resultEl=document.getElementById('own-roll-result');
+  resultEl.textContent='🩸 '+nb+'d10 = '+sum+(detail?' '+detail:'');
+  resultEl.classList.add('show');
+  setOwn(ownValue+sum);
+  showRollToast(sum,nb+'d10','Own Path — Accumulation','own');
+  setTimeout(()=>resultEl.classList.remove('show'),8000);
+}
+function addOwnManual(){const v=parseInt(document.getElementById('own-manual-val').value)||0;if(v<=0)return;setOwn(ownValue+v);document.getElementById('own-manual-val').value='';showToast('⚔ +'+v+' Own Path');}
+function releaseOwn(){if(ownValue<=0)return;const el=document.getElementById('own-spend-val');const req=parseInt(el.value)||0;const spend=req>0?Math.min(req,ownValue):ownValue;setOwn(ownValue-spend);el.value='';showToast('⚔ '+spend+' pts déchaînés. Reste: '+ownValue);showRollToast(spend,'pts','⚔ Own Path','own');}
+function resetOwn(){setOwn(0);showToast('Own Path réinitialisé.');}
+
+// ══ CHANCEUX ══
+function rollChanceux(){
+  if(chanceuxUsed)return;
+  const r1=Math.floor(Math.random()*20)+1,r2=Math.floor(Math.random()*20)+1,best=Math.max(r1,r2);
+  chanceuxUsed=true;
+  document.getElementById('chanceux-btn').disabled=true;
+  document.getElementById('chanceux-used').style.display='block';
+  showRollToast(best,'d20 avantage ('+r1+' / '+r2+')','🍀 Chanceux','chanceux');
+  showToast('🍀 Avantage : '+r1+' & '+r2+' → '+best);
+}
+function resetChanceux(){chanceuxUsed=false;document.getElementById('chanceux-btn').disabled=false;document.getElementById('chanceux-used').style.display='none';showToast('🍀 Chanceux réinitialisé.');}
+
+// ══ UTILS ══
+function autoMod(stat){
+  const val=parseInt(document.getElementById('s-'+stat).value);
+  const modEl=document.getElementById('m-'+stat);
+  if(isNaN(val)){modEl.placeholder='+0';modEl.value='';return;}
+  let mod=Math.floor((val-10)/2);
+  if(stat==='force')mod+=1; // Hercule +1
+  modEl.value=(mod>=0?'+':'')+mod;
+}
+document.getElementById('emblem-click').addEventListener('click',()=>document.getElementById('race-img-upload').click());
+document.getElementById('race-img-upload').addEventListener('change',function(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{setRaceImg(ev.target.result);safeSet('kain-race-img',ev.target.result);};r.readAsDataURL(f);});
+function setRaceImg(src){document.getElementById('race-img').src=src;document.getElementById('race-img').style.display='block';document.getElementById('race-ph').style.display='none';}
+document.getElementById('char-img-box').addEventListener('click',()=>document.getElementById('img-upload').click());
+document.getElementById('img-upload').addEventListener('change',function(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{setCharImg(ev.target.result);safeSet('kain-char-img',ev.target.result);};r.readAsDataURL(f);});
+function setCharImg(src){document.getElementById('char-img').src=src;document.getElementById('char-img').style.display='block';document.getElementById('img-placeholder').style.display='none';}
+function togglePip(el){el.classList.toggle('filled');}
+function updateBar(curId,maxId,fillId){const c=parseFloat(document.getElementById(curId).value)||0,m=parseFloat(document.getElementById(maxId).value)||1;document.getElementById(fillId).style.width=Math.min(100,Math.max(0,c/m*100))+'%';}
+
+function receiveDamage(){
+  const dmg=parseInt(document.getElementById('dmg-input').value)||0;if(dmg<=0)return;
+  const armure=parseInt(document.getElementById('armure-val').value)||0;
+  const resRed=getMasteryReduction();
+  const totalRed=armure+resRed;
+  const effective=Math.max(0,dmg-totalRed);
+  const pvCur=document.getElementById('pv-cur'),pvMax=document.getElementById('pv-max');
+  let pv=Math.max(0,(parseInt(pvCur.value)||0)-effective);
+  pvCur.value=pv;updateBar('pv-cur','pv-max','pv-fill');
+  // Aussi accumule la résistance et Own Path sur coup reçu
+  setMastery('res',masteryVals['res']+Math.ceil(dmg/4));
+  setOwn(ownValue+Math.ceil(effective/3));
+  const statusEl=document.getElementById('combat-status'),pvMaxVal=parseInt(pvMax.value)||1;
+  let msg='';
+  if(pv<=0){statusEl.textContent='💀 KO !';statusEl.className='combat-status danger';return;}
+  const pct=Math.round(pv/pvMaxVal*100);
+  const parts=[];
+  if(armure>0)parts.push(`🛡 Armure -${armure}`);
+  if(resRed>0)parts.push(`🟢 Résistance -${resRed}`);
+  if(parts.length)msg=parts.join(', ')+` → ${effective} dmg — ${pv} PV (${pct}%)`;
+  else msg=`⚔ -${effective} PV — ${pv} restants (${pct}%)`;
+  statusEl.textContent=msg;
+  statusEl.className='combat-status'+(pct<30?' danger':'');
+  document.getElementById('dmg-input').value='';
+}
+
+function nextRound(){currentRound++;document.getElementById('round-num').textContent=currentRound;}
+function newCombat(){currentRound=1;document.getElementById('round-num').textContent=1;resetChanceux();showToast('⚓ Nouveau combat — Chanceux réinitialisé.');}
+
+// ══ SORTS ══
+let spells=[],spellIdCounter=0;
+function addSpell(data=null){const id=++spellIdCounter;const spell=data||{id,name:'',count:1,dice:6,bonus:0};spell.id=id;spells.push(spell);renderSpell(spell);updateSpellEmpty();}
+function renderSpell(spell){
+  updateSpellEmpty();
+  const list=document.getElementById('spells-list');
+  const card=document.createElement('div');card.className='spell-card';card.id='spell-'+spell.id;
+  const ni=document.createElement('input');ni.className='spell-name-input';ni.type='text';ni.placeholder='Nom du sort / capacité...';ni.value=spell.name||'';ni.oninput=()=>{const s=getSpell(spell.id);if(s)s.name=ni.value;};
+  const dd=document.createElement('div');dd.className='dice-selector';
+  const ci=document.createElement('input');ci.className='dice-count-input';ci.type='text';ci.inputMode='numeric';ci.maxLength=2;ci.value=spell.count||1;ci.oninput=()=>{const s=getSpell(spell.id);if(s)s.count=parseInt(ci.value)||1;};
+  const dl=document.createElement('span');dl.textContent='d';dl.style.cssText='font-family:Cinzel,serif;font-size:0.7rem;font-weight:700;color:var(--ink);';
+  const ds=document.createElement('select');ds.className='dice-type-select';DICE_TYPES.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;if(d===(spell.dice||6))o.selected=true;ds.appendChild(o);});ds.onchange=()=>{const s=getSpell(spell.id);if(s)s.dice=parseInt(ds.value);};
+  dd.appendChild(ci);dd.appendChild(dl);dd.appendChild(ds);
+  const bi=document.createElement('input');bi.className='spell-bonus-input';bi.type='text';bi.inputMode='numeric';bi.placeholder='+0';bi.value=spell.bonus?(spell.bonus>0?'+'+spell.bonus:spell.bonus):'';bi.oninput=()=>{const s=getSpell(spell.id);if(!s)return;s.bonus=parseInt(bi.value.replace(/[^0-9\-\+]/g,''))||0;};
+  const rb=document.createElement('button');rb.className='roll-btn';rb.textContent='🎲';rb.onclick=()=>rollSpell(spell.id);
+  const rd=document.createElement('div');rd.className='spell-result';rd.id='result-'+spell.id;
+  const db=document.createElement('button');db.className='delete-spell-btn';db.innerHTML='✕';db.onclick=()=>deleteSpell(spell.id);
+  card.appendChild(ni);card.appendChild(dd);card.appendChild(bi);card.appendChild(rb);card.appendChild(rd);card.appendChild(db);
+  list.appendChild(card);
+}
+function rollSpell(id){
+  const spell=getSpell(id);if(!spell)return;
+  const count=Math.max(1,parseInt(spell.count)||1),dice=parseInt(spell.dice)||6,bonus=parseInt(spell.bonus)||0;
+  const rolls=[];for(let i=0;i<count;i++)rolls.push(Math.floor(Math.random()*dice)+1);
+  const sum=rolls.reduce((a,b)=>a+b,0)+bonus;
+  const bonusTxt=bonus>0?' + '+bonus:bonus<0?' - '+Math.abs(bonus):'';
+  const rollsTxt=count>1?'('+rolls.join(' + ')+')'+bonusTxt:'';
+  const resultEl=document.getElementById('result-'+id);
+  resultEl.textContent='🎲 '+(spell.name||'Sort')+' — '+count+'d'+dice+bonusTxt+' = '+sum+(rollsTxt?' '+rollsTxt:'');
+  resultEl.classList.add('show');
+  const card=document.getElementById('spell-'+id);card.classList.remove('rolled');void card.offsetWidth;card.classList.add('rolled');
+  showRollToast(sum,count+'d'+dice+bonusTxt,spell.name||'Sort');
+  setTimeout(()=>resultEl.classList.remove('show'),8000);
+}
+function getSpell(id){return spells.find(s=>s.id===id);}
+function deleteSpell(id){spells=spells.filter(s=>s.id!==id);const c=document.getElementById('spell-'+id);if(c){c.style.opacity='0';c.style.transform='scale(0.9)';c.style.transition='all 0.2s';setTimeout(()=>c.remove(),200);}setTimeout(updateSpellEmpty,250);}
+function updateSpellEmpty(){const e=document.getElementById('spells-empty');if(e)e.style.display=spells.length===0?'block':'none';}
+
+// ══ INVENTAIRE ══
+const ITEM_TYPES=['Arme','Armure','Artefact','Objet','Accessoire'];
+const TIER_GEAR=['F','E','D','C','B','A','S','SS','SSS','SSS+'];
+const TIER_ITEM=['Commun','Peu commun','Rare','Très rare','Légendaire'];
+const TIER_COLORS={'F':'#5a5a5a','E':'#7a6040','D':'#3a7a3a','C':'#2060a0','B':'#6030b0','A':'#b03020','S':'#c8880a','SS':'#c030a0','SSS':'#8020c0','SSS+':'#ff5500','Commun':'#6a6a6a','Peu commun':'#2a8a2a','Rare':'#1a5ab0','Très rare':'#7020b0','Légendaire':'#c8880a'};
+let inventory=[],invIdCounter=0;
+function isGearType(t){return['Arme','Armure','Artefact'].includes(t);}
+function hasDmg(t){return['Arme','Artefact'].includes(t);}
+function getTierList(t){return isGearType(t)?TIER_GEAR:TIER_ITEM;}
+function getTierColor(tier){return TIER_COLORS[tier]||'#6a6a6a';}
+function isHighTier(tier){return['S','SS','SSS','SSS+','Légendaire','Très rare'].includes(tier);}
+function addInventoryItem(data=null){const id=++invIdCounter;const item=data||{id,name:'',type:'Arme',tier:'C',desc:'',dmgCount:1,dmgDice:6,dmgBonus:0};item.id=id;if(item.dmgCount===undefined)item.dmgCount=1;if(item.dmgDice===undefined)item.dmgDice=6;if(item.dmgBonus===undefined)item.dmgBonus=0;inventory.push(item);renderInventoryItem(item);updateInvEmpty();}
+function renderInventoryItem(item){
+  updateInvEmpty();
+  const list=document.getElementById('inv-list');
+  const card=document.createElement('div');card.className='inv-card';card.id='inv-'+item.id;applyInvCardStyle(card,item.tier);
+  const ni=document.createElement('input');ni.className='inv-name-input';ni.type='text';ni.placeholder="Nom de l'item...";ni.value=item.name||'';ni.oninput=()=>{const it=getInvItem(item.id);if(it)it.name=ni.value;};
+  const ts=document.createElement('select');ts.className='inv-type-select';ITEM_TYPES.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;if(t===item.type)o.selected=true;ts.appendChild(o);});
+  const tb=document.createElement('span');tb.className='inv-tier-badge';tb.textContent=item.tier;tb.style.background=getTierColor(item.tier);tb.title='Cliquer pour changer';
+  const dd=document.createElement('div');dd.className='inv-dice-selector';
+  const dc=document.createElement('input');dc.className='inv-dice-count';dc.type='text';dc.inputMode='numeric';dc.maxLength=2;dc.value=item.dmgCount||1;dc.oninput=()=>{const it=getInvItem(item.id);if(it)it.dmgCount=parseInt(dc.value)||1;};
+  const dl=document.createElement('span');dl.className='inv-dice-d';dl.textContent='d';
+  const dt=document.createElement('select');dt.className='inv-dice-type';DICE_TYPES.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;if(d===(item.dmgDice||6))o.selected=true;dt.appendChild(o);});dt.onchange=()=>{const it=getInvItem(item.id);if(it)it.dmgDice=parseInt(dt.value);};
+  const bi=document.createElement('input');bi.className='inv-bonus-input';bi.type='text';bi.inputMode='numeric';bi.placeholder='+0';bi.value=item.dmgBonus?(item.dmgBonus>0?'+'+item.dmgBonus:item.dmgBonus):'';bi.oninput=()=>{const it=getInvItem(item.id);if(!it)return;it.dmgBonus=parseInt(bi.value.replace(/[^0-9\-\+]/g,''))||0;};
+  dd.appendChild(dc);dd.appendChild(dl);dd.appendChild(dt);dd.appendChild(bi);
+  const rb=document.createElement('button');rb.className='inv-roll-btn';rb.textContent='⚔';rb.onclick=()=>rollInvItem(item.id);
+  const desc=document.createElement('textarea');desc.className='inv-desc-input';desc.placeholder='Description, effet, portée...';desc.value=item.desc||'';desc.rows=2;desc.oninput=()=>{const it=getInvItem(item.id);if(it)it.desc=desc.value;};
+  const rd=document.createElement('div');rd.className='inv-result';rd.id='inv-result-'+item.id;
+  const db=document.createElement('button');db.className='inv-delete-btn';db.innerHTML='✕';db.onclick=()=>deleteInvItem(item.id);
+  ts.onchange=()=>{const it=getInvItem(item.id);if(!it)return;it.type=ts.value;const tiers=getTierList(it.type);if(!tiers.includes(it.tier))it.tier=tiers[Math.floor(tiers.length/2)];tb.textContent=it.tier;tb.style.background=getTierColor(it.tier);applyInvCardStyle(card,it.tier);const show=hasDmg(it.type);dd.style.display=show?'flex':'none';rb.style.display=show?'flex':'none';card.classList.toggle('no-dmg',!show);};
+  tb.onclick=()=>{const it=getInvItem(item.id);if(!it)return;const tiers=getTierList(it.type);it.tier=tiers[(tiers.indexOf(it.tier)+1)%tiers.length];tb.textContent=it.tier;tb.style.background=getTierColor(it.tier);applyInvCardStyle(card,it.tier);};
+  card.appendChild(ni);card.appendChild(ts);card.appendChild(tb);card.appendChild(dd);card.appendChild(rb);card.appendChild(desc);card.appendChild(rd);card.appendChild(db);
+  const si=hasDmg(item.type);dd.style.display=si?'flex':'none';rb.style.display=si?'flex':'none';if(!si)card.classList.add('no-dmg');
+  list.appendChild(card);
+}
+function rollInvItem(id){
+  const item=getInvItem(id);if(!item)return;
+  const count=Math.max(1,parseInt(item.dmgCount)||1),dice=parseInt(item.dmgDice)||6,bonus=parseInt(item.dmgBonus)||0;
+  // Bonus Force mastery
+  const forceTier=getMasteryTier('force',masteryVals['force']);
+  const fbonus={Débutant:0,Brawler:'1d4',Crusher:'1d6',Titan:'1d8',Légende:'1d10'}[forceTier.name]||0;
+  const rolls=[];for(let i=0;i<count;i++)rolls.push(Math.floor(Math.random()*dice)+1);
+  let sum=rolls.reduce((a,b)=>a+b,0)+bonus;
+  let extraTxt='';
+  if(typeof fbonus==='string'){const fd=parseInt(fbonus.split('d')[1]);const fr=Math.floor(Math.random()*fd)+1;sum+=fr;extraTxt=` + ${fbonus}[Force:${fr}]`;}
+  const bonusTxt=bonus>0?' + '+bonus:bonus<0?' - '+Math.abs(bonus):'';
+  const rollsTxt=count>1?'('+rolls.join(' + ')+')'+bonusTxt:'';
+  const resultEl=document.getElementById('inv-result-'+id);
+  resultEl.textContent='⚔ '+(item.name||'Item')+' = '+sum+(rollsTxt?' '+rollsTxt:'')+extraTxt;
+  resultEl.classList.add('show');
+  const c=document.getElementById('inv-'+id);c.classList.remove('rolled');void c.offsetWidth;c.classList.add('rolled');
+  // Accumule technique mastery sur coup porté avec arme
+  setMastery('tech',masteryVals['tech']+Math.ceil(sum/6));
+  setMastery('force',masteryVals['force']+Math.ceil(sum/8));
+  showRollToast(sum,count+'d'+dice+bonusTxt,(item.name||'Item')+' dégâts');
+  setTimeout(()=>resultEl.classList.remove('show'),8000);
+}
+function applyInvCardStyle(c,tier){const color=getTierColor(tier);c.style.borderColor=color;c.style.background='linear-gradient(135deg,rgba(0,0,0,0.03),'+color+'18)';c.style.boxShadow=isHighTier(tier)?'0 0 12px '+color+'66':'none';}
+function getInvItem(id){return inventory.find(i=>i.id===id);}
+function deleteInvItem(id){inventory=inventory.filter(i=>i.id!==id);const c=document.getElementById('inv-'+id);if(c){c.style.opacity='0';c.style.transform='scale(0.95)';c.style.transition='all 0.2s';setTimeout(()=>c.remove(),200);}setTimeout(updateInvEmpty,250);}
+function updateInvEmpty(){const e=document.getElementById('inv-empty');if(e)e.style.display=inventory.length===0?'block':'none';}
+
+// ══ TOAST ══
+let rollToastTimer=null;
+function showRollToast(total,formula,name,type=''){
+  const t=document.getElementById('roll-toast');
+  document.getElementById('roll-total').textContent=total;
+  document.getElementById('roll-detail').textContent=name+' — '+formula;
+  t.className='roll-toast'+(type?' '+type:'')+' show';
+  clearTimeout(rollToastTimer);rollToastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+function showToast(msg,warn=false){const t=document.getElementById('toast');t.textContent=msg;t.classList.toggle('warn',warn);t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+
+// ══ SAVE / LOAD ══
+function safeSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
+function safeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function collectData(){
+  const data={};
+  TEXT_FIELDS.forEach(id=>{const el=document.getElementById('f-'+id)||document.getElementById('s-'+id)||document.getElementById(id);if(el)data[id]=el.value;});
+  MOD_FIELDS.forEach(id=>{const el=document.getElementById(id);if(el)data[id]=el.value;});
+  TRISTAT_FIELDS.forEach(id=>{const el=document.getElementById('t-'+id);if(el)data['t-'+id]=el.value;});
+  NOTE_FIELDS.forEach(id=>{const el=document.getElementById(id);if(el)data[id]=el.value;});
+  data.inspiration=[...document.querySelectorAll('.insp-pip')].map(p=>p.classList.contains('filled')?1:0);
+  data.ownValue=ownValue;data.chanceuxUsed=chanceuxUsed;data.currentRound=currentRound;
+  data.masteryVals=JSON.parse(JSON.stringify(masteryVals));
+  data.spells=spells.map(s=>({id:s.id,name:s.name,count:s.count,dice:s.dice,bonus:s.bonus}));
+  data.spellIdCounter=spellIdCounter;
+  data.inventory=inventory.map(i=>({id:i.id,name:i.name,type:i.type,tier:i.tier,desc:i.desc,dmgCount:i.dmgCount,dmgDice:i.dmgDice,dmgBonus:i.dmgBonus}));
+  data.invIdCounter=invIdCounter;
+  return data;
+}
+function applyData(data){
+  TEXT_FIELDS.forEach(id=>{const el=document.getElementById('f-'+id)||document.getElementById('s-'+id)||document.getElementById(id);if(el&&data[id]!==undefined)el.value=data[id];});
+  MOD_FIELDS.forEach(id=>{const el=document.getElementById(id);if(el&&data[id]!==undefined)el.value=data[id];});
+  TRISTAT_FIELDS.forEach(id=>{const el=document.getElementById('t-'+id);if(el&&data['t-'+id]!==undefined)el.value=data['t-'+id];});
+  NOTE_FIELDS.forEach(id=>{const el=document.getElementById(id);if(el&&data[id]!==undefined)el.value=data[id];});
+  if(data.inspiration)document.querySelectorAll('.insp-pip').forEach((p,i)=>p.classList.toggle('filled',!!data.inspiration[i]));
+  updateBar('pv-cur','pv-max','pv-fill');
+  if(data.ownValue!==undefined){ownWasMaxed=false;setOwn(data.ownValue);}
+  if(data.chanceuxUsed){chanceuxUsed=true;document.getElementById('chanceux-btn').disabled=true;document.getElementById('chanceux-used').style.display='block';}
+  if(data.currentRound){currentRound=data.currentRound;document.getElementById('round-num').textContent=currentRound;}
+  if(data.masteryVals){['force','speed','res'].forEach(k=>{if(data.masteryVals[k]!==undefined)setMastery(k,data.masteryVals[k]);});}
+  if(data.spells){spells=[];spellIdCounter=data.spellIdCounter||0;document.getElementById('spells-list').innerHTML='<div class="spells-empty" id="spells-empty"></div>';data.spells.forEach(s=>{spells.push(s);renderSpell(s);});updateSpellEmpty();}
+  if(data.inventory){inventory=[];invIdCounter=data.invIdCounter||0;document.getElementById('inv-list').innerHTML='<div class="inv-empty" id="inv-empty"></div>';data.inventory.forEach(i=>{inventory.push(i);renderInventoryItem(i);});updateInvEmpty();}
+  updateResistantBonus();
+}
+function saveData(){const ok=safeSet('kain-char-data',JSON.stringify(collectData()));showToast(ok?'✔ Sauvegardé !':'⚠ Erreur',!ok);}
+function loadData(){const raw=safeGet('kain-char-data');if(!raw){showToast('Aucune sauvegarde trouvée.');return;}let data;try{data=JSON.parse(raw);}catch(e){showToast('⚠ Corrompue.',true);return;}applyData(data);const ri=safeGet('kain-race-img')||'';const ci=safeGet('kain-char-img')||'';if(ri)setRaceImg(ri);if(ci)setCharImg(ci);showToast('✔ Chargé !');}
+function exportData(){const data=collectData();data.charImg=safeGet('kain-char-img')||'';data.raceImg=safeGet('kain-race-img')||'';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=((data['nom']||'kain').replace(/\s+/g,'_'))+'.json';a.click();showToast('✔ Exporté !');}
+function importData(){document.getElementById('json-import').click();}
+document.getElementById('json-import').addEventListener('change',function(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{let data;try{data=JSON.parse(ev.target.result);}catch(err){showToast('⚠ JSON invalide.',true);return;}applyData(data);if(data.raceImg){setRaceImg(data.raceImg);safeSet('kain-race-img',data.raceImg);}if(data.charImg){setCharImg(data.charImg);safeSet('kain-char-img',data.charImg);}safeSet('kain-char-data',JSON.stringify(data));showToast('✔ Importé !');};r.readAsText(f);this.value='';});
+
+function autoResize(){window.parent.postMessage({type:'resize',height:document.documentElement.scrollHeight},'*');}
+new ResizeObserver(autoResize).observe(document.body);
+window.addEventListener('load',()=>{
+  setMastery('force',0);setMastery('speed',0);setMastery('res',100);
+  setOwn(0);
+  updateResistantBonus();
+  if(safeGet('kain-char-data'))loadData();
+  autoResize();
+});
+</script>
+</body>
+</html>
